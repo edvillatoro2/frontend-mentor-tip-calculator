@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Tip calculator</title>
+  </head>
+  <body>
+    <main class="container">
+      <h1 class="visually-hidden">Tip calculator</h1>
+      <img src="./images/logo.svg" alt="Splitter" class="logo" />
+
+      <div class="calculator">
+        <form class="inputs" onsubmit="return false" novalidate>
+          <div class="group">
+            <label class="label" for="input-bill">Bill</label>
+            <div class="input-wrapper">
+              <img src="./images/icon-dollar.svg" alt="" class="field-icon" />
+              <input
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="0.00"
+                class="field has-icon"
+                id="input-bill"
+              />
+            </div>
+          </div>
+
+          <fieldset class="group">
+            <legend class="label">Select tip %</legend>
+            <div class="tip-grid">
+              <button
+                type="button"
+                class="tip"
+                data-tip="5"
+                aria-pressed="false"
+              >
+                5%
+              </button>
+              <button
+                type="button"
+                class="tip"
+                data-tip="10"
+                aria-pressed="false"
+              >
+                10%
+              </button>
+              <button
+                type="button"
+                class="tip"
+                data-tip="15"
+                aria-pressed="true"
+              >
+                15%
+              </button>
+              <button
+                type="button"
+                class="tip"
+                data-tip="25"
+                aria-pressed="false"
+              >
+                25%
+              </button>
+              <button
+                type="button"
+                class="tip"
+                data-tip="50"
+                aria-pressed="false"
+              >
+                50%
+              </button>
+              <input
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                class="field custom"
+                id="custom-tip"
+                placeholder="Custom"
+                aria-label="Custom tip percentage"
+              />
+            </div>
+          </fieldset>
+
+          <div class="group">
+            <div class="label-row">
+              <label class="label" for="input-people">Number of people</label>
+              <p class="error" id="people-error">Can't be zero</p>
+            </div>
+            <div class="input-wrapper">
+              <img src="./images/icon-person.svg" alt="" class="field-icon" />
+              <input
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="1"
+                class="field has-icon"
+                id="input-people"
+                aria-describedby="people-error"
+              />
+            </div>
+          </div>
+        </form>
+
+        <section class="results" aria-label="Results">
+          <div class="screen">
+            <div class="row">
+              <div>
+                <h2 class="row-title">Tip amount</h2>
+                <p class="row-desc">/ person</p>
+              </div>
+              <output class="amount" aria-live="polite">$0.00</output>
+            </div>
+            <div class="row">
+              <div>
+                <h2 class="row-title">Total</h2>
+                <p class="row-desc">/ person</p>
+              </div>
+              <output class="amount" aria-live="polite">$0.00</output>
+            </div>
+          </div>
+          <button type="button" class="reset" disabled>Reset</button>
+        </section>
+      </div>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
